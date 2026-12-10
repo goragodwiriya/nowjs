@@ -306,6 +306,40 @@
         </code></pre>
       </section>
 
+      <!-- Choice Chips -->
+      <section class="section">
+        <h2>ตัวเลือกแบบเม็ด (Choice Chips)</h2>
+        <p>ตัวเลือกไม่กี่ข้อที่ควรเห็นครบทุกตัว — ใช้ checkbox เมื่อเลือกได้หลายข้อ หรือ radio เมื่อเลือกข้อเดียว input จริงถูกซ่อนอยู่ในเม็ด กดตรงไหนของเม็ดก็สลับได้ และส่งค่ากับฟอร์มตามปกติ</p>
+        <div class="demo-section">
+          <div class="choice-chips">
+            <label class="choice-chip"><input type="checkbox" name="types[]" value="purchase" checked><span>ขอซื้อ/ขอจ้าง</span></label>
+            <label class="choice-chip"><input type="checkbox" name="types[]" value="disburse" checked><span>ขอเบิกเงิน</span></label>
+            <label class="choice-chip"><input type="checkbox" name="types[]" value="loan"><span>ขอยืมเงิน</span></label>
+            <label class="choice-chip"><input type="checkbox" name="types[]" value="clear"><span>ล้างหนี้เงินยืม</span></label>
+          </div>
+
+          <div class="choice-chips">
+            <label class="choice-chip"><input type="radio" name="period" value="day"><span>รายวัน</span></label>
+            <label class="choice-chip"><input type="radio" name="period" value="week" checked><span>รายสัปดาห์</span></label>
+            <label class="choice-chip"><input type="radio" name="period" value="month"><span>รายเดือน</span></label>
+          </div>
+        </div>
+        <pre><code data-component="syntaxhighlighter" data-language="html" data-auto-indent="false">
+&lt;div class=&quot;choice-chips&quot;&gt;
+  &lt;label class=&quot;choice-chip&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;types[]&quot; value=&quot;purchase&quot; checked&gt;&lt;span&gt;ขอซื้อ/ขอจ้าง&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;choice-chip&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;types[]&quot; value=&quot;disburse&quot; checked&gt;&lt;span&gt;ขอเบิกเงิน&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;choice-chip&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;types[]&quot; value=&quot;loan&quot;&gt;&lt;span&gt;ขอยืมเงิน&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;choice-chip&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;types[]&quot; value=&quot;clear&quot;&gt;&lt;span&gt;ล้างหนี้เงินยืม&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;choice-chips&quot;&gt;
+  &lt;label class=&quot;choice-chip&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;period&quot; value=&quot;day&quot;&gt;&lt;span&gt;รายวัน&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;choice-chip&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;period&quot; value=&quot;week&quot; checked&gt;&lt;span&gt;รายสัปดาห์&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;choice-chip&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;period&quot; value=&quot;month&quot;&gt;&lt;span&gt;รายเดือน&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+        </code></pre>
+      </section>
+
       <!-- Gradient Buttons -->
       <section class="section">
         <h2>ปุ่มไล่สี (Gradient Buttons)</h2>

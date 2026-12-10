@@ -16,6 +16,7 @@
 - **Icon Buttons** - ปุ่มไอคอน
 - **Loading & Disabled States** - สถานะ loading และ disabled
 - **Toggle Buttons** - ปุ่มสลับ
+- **Choice Chips** - ตัวเลือกแบบเม็ด (checkbox หลายข้อ / radio ข้อเดียว)
 - **Gradient Buttons** - ปุ่มไล่สี
 - **Social Media Buttons** - ปุ่มโซเชียลมีเดีย
 - **Floating Action Buttons** - ปุ่มลอย (FAB)
@@ -112,6 +113,29 @@
   </label>
 </div>
 ```
+
+### Choice Chips
+
+ตัวเลือกไม่กี่ข้อที่ควรเห็นครบทุกตัว แต่ละเม็ดคือ `label.choice-chip` ที่ห่อ input จริงไว้ (input ถูกซ่อน)
+`span` ต้องตามหลัง input ทันที เพราะสไตล์ใช้ `input:checked + span`
+
+```html
+<!-- เลือกได้หลายข้อ -->
+<div class="choice-chips" id="types">
+  <label class="choice-chip"><input type="checkbox" name="types[]" value="purchase" checked><span>ขอซื้อ/ขอจ้าง</span></label>
+  <label class="choice-chip"><input type="checkbox" name="types[]" value="loan"><span>ขอยืมเงิน</span></label>
+</div>
+<div class="comment" id="result_types">เลือกอย่างน้อยหนึ่งประเภท</div>
+
+<!-- เลือกข้อเดียว -->
+<div class="choice-chips">
+  <label class="choice-chip"><input type="radio" name="period" value="day"><span>รายวัน</span></label>
+  <label class="choice-chip"><input type="radio" name="period" value="week" checked><span>รายสัปดาห์</span></label>
+</div>
+```
+
+ในฟอร์มของ Now.js ใส่ `id` ของ `.choice-chips` ให้ตรงกับคีย์ข้อผิดพลาดจาก API และมี `#result_<id>` ข้อความผิดพลาดจะขึ้นใต้แถวแทน toast
+ใช้กับ `data-for` ได้ตามปกติ เช่น `<label class="choice-chip"><input type="checkbox" name="types[]" data-attr="value:t.value,checked:t.checked"><span data-text="t.text"></span></label>`
 
 ### Gradient Buttons
 
