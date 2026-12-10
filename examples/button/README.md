@@ -135,7 +135,7 @@
 ```
 
 ในฟอร์มของ Now.js ใส่ `id` ของ `.choice-chips` ให้ตรงกับคีย์ข้อผิดพลาดจาก API และมี `#result_<id>` ข้อความผิดพลาดจะขึ้นใต้แถวแทน toast
-ใช้กับ `data-for` ได้ตามปกติ เช่น `<label class="choice-chip"><input type="checkbox" name="types[]" data-attr="value:t.value,checked:t.checked"><span data-text="t.text"></span></label>`
+input ที่ `disabled` แสดงเม็ดจางและกดไม่ได้ · ใช้กับ `data-for` ได้ตามปกติ เช่น `<label class="choice-chip"><input type="checkbox" name="types[]" data-attr="value:t.value,checked:t.checked"><span data-text="t.text"></span></label>`
 
 ### Gradient Buttons
 
