@@ -22,6 +22,7 @@ const CORE = process.env.NOW_CORE || '../Now/dist/now.core.min.js';
 const BUNDLE = process.env.NOW_TABLE || '../Now/dist/now.table.min.js';
 
 let types = [{id: 1, topic: 'Sick <b>'}, {id: 2, topic: 'Personal'}];
+let positions = [{field: 'position'}];
 let doc = 'monthly';
 const requests = [];
 
@@ -60,6 +61,15 @@ const page = `<!doctype html>
       <th data-column-group="yearly" data-field="address">Address</th>
       <th data-column-group="yearly" data-field="total" class="right">Total</th>
       <th data-field="note">Note</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<table data-table="members" data-source="/members">
+  <thead>
+    <tr>
+      <th data-field="name">Employee</th>
+      <th data-column-group="position" data-field="{field}" data-filter="true" data-type="select" data-show-all="true" data-all-value="" data-format="lookup">Position</th>
     </tr>
   </thead>
   <tbody></tbody>
@@ -111,12 +121,22 @@ const server = http.createServer((req, res) => {
   }
   if (url.pathname.startsWith('/lang/')) {
     res.writeHead(200, {'Content-Type': 'application/json'});
-    return res.end(JSON.stringify(url.pathname.startsWith('/lang/th') ? {Name: 'ชื่อ', Limit: 'จำกัด', Taken: 'ลา', Remain: 'คงเหลือ'} : {}));
+    return res.end(JSON.stringify(url.pathname.startsWith('/lang/th') ? {Name: 'ชื่อ', Limit: 'จำกัด', Taken: 'ลา', Remain: 'คงเหลือ', Active: 'ใช้งาน'} : {}));
   }
   if (url.pathname === '/report') {
     requests.push(url.searchParams);
     res.writeHead(200, {'Content-Type': 'application/json', 'Cache-Control': 'no-store'});
     return res.end(JSON.stringify({success: true, data: {data: rows(), columnGroups: {types}, meta: {total: 1, page: 1, pageSize: 10, totalPages: 1}}}));
+  }
+  if (url.pathname === '/members') {
+    requests.push(url.searchParams);
+    res.writeHead(200, {'Content-Type': 'application/json', 'Cache-Control': 'no-store'});
+    return res.end(JSON.stringify({success: true, data: {
+      data: [{name: 'Arisa', position: '1'}],
+      filters: {position: [{value: '1', text: 'Director'}, {value: '2', text: 'Teacher'}]},
+      columnGroups: {position: positions},
+      meta: {total: 1}
+    }}));
   }
   if (url.pathname === '/bound') {
     res.writeHead(200, {'Content-Type': 'application/json', 'Cache-Control': 'no-store'});
@@ -224,6 +244,35 @@ body = await tab.evaluate(() => window.rowsOf('bound'));
 check('a bound table gets its column groups from the bound object (data + columnGroups)',
   JSON.stringify(head[0].map(h => h.text)) === JSON.stringify(['Employee', 'Contract', 'Policy']) && JSON.stringify(body) === JSON.stringify([['Arisa', 'Signed', ''], ['Mintra', 'Waiting', 'Read']]),
   JSON.stringify([head[0].map(h => h.text), body]));
+
+// A generated column with data-filter gets a filter in the filter bar (built at init, before the lists came)
+const memberFilter = () => tab.evaluate(() => {
+  const select = document.querySelector('select[name="position"]');
+  return select ? [...select.options].map(o => o.value + '=' + o.text).join() : null;
+});
+check('a filtered column-group prototype adds its filter (options from the response)', /^=[^,]+,1=Director,2=Teacher$/.test(await memberFilter() || ''), await memberFilter());
+body = await tab.evaluate(() => window.rowsOf('members'));
+check('and its cells show the option text (data-format="lookup")', JSON.stringify(body[0]) === JSON.stringify(['Arisa', 'Director']), JSON.stringify(body[0]));
+const beforeFilter = requests.length;
+await tab.evaluate(() => {
+  const select = document.querySelector('select[name="position"]');
+  select.value = '2';
+  select.dispatchEvent(new Event('change', {bubbles: true}));
+});
+await sleep(1500);
+check('choosing it filters (position=2 sent)', requests.length > beforeFilter && requests[requests.length - 1].get('position') === '2', String(requests[requests.length - 1]?.get('position')));
+positions = [];
+await tab.evaluate(() => TableManager.loadTableData('members'));
+await sleep(500);
+check('an empty list takes the column and its filter away', await memberFilter() === null
+  && JSON.stringify(await tab.evaluate(() => window.headOf('members')[0].map(h => h.field))) === '["name"]', String(await memberFilter()));
+
+// The select of an editable cell (data-options) is built by SelectElementFactory.create: its options are translated
+const cellOption = await tab.evaluate(() => {
+  const select = Now.getManager('element').create('select', {id: 'cell_select', options: [{value: '1', text: 'Active'}, {id: '2', text: 'Inactive'}]});
+  return [...select.element.options].map(o => o.value + '=' + o.text + '|' + (o.dataset.i18n || '')).join();
+});
+check('SelectElementFactory.create() translates its options and marks them data-i18n (a record without value uses id)', cellOption === '1=ใช้งาน|Active,2=Inactive|Inactive', cellOption);
 
 await tab.evaluate(() => I18nManager.setLocale('en'));
 await sleep(400);
